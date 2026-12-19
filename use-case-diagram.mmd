@@ -1,0 +1,14 @@
+flowchart LR
+  Customer((Customer))
+  Restaurant((Restaurant Staff))
+  Admin((Administrator))
+  Customer --> UC1[Register / Log in]
+  Customer --> UC2[Browse and search menu]
+  Customer --> UC3[Manage cart]
+  Customer --> UC4[Place order]
+  Customer --> UC5[Pay for order]
+  Customer --> UC6[Track order / view history]
+  Restaurant --> UC7[Accept or reject order]
+  Restaurant --> UC8[Update order status]
+  Admin --> UC9[Manage menu items]
+  Admin --> UC10[Manage user access]

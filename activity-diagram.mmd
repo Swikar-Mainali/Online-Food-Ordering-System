@@ -1,0 +1,15 @@
+flowchart TD
+  A([Start]) --> B[Customer logs in]
+  B --> C[Browse menu]
+  C --> D[Add items to cart]
+  D --> E[Review cart and address]
+  E --> F{Details valid?}
+  F -->|No| E
+  F -->|Yes| G[Submit payment]
+  G --> H{Payment successful?}
+  H -->|No| I[Show failure / retry option]
+  I --> G
+  H -->|Yes| J[Create order]
+  J --> K[Restaurant receives order]
+  K --> L[Customer tracks status]
+  L --> M([End])

@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor Customer
+ participant OrderingSystem
+ participant PaymentGateway
+ participant Restaurant
+ Customer->>OrderingSystem: Submit checkout
+ OrderingSystem->>OrderingSystem: Validate cart and address
+ OrderingSystem->>PaymentGateway: Request payment
+ PaymentGateway-->>OrderingSystem: Payment result
+ alt Payment successful
+   OrderingSystem->>Restaurant: Send new order
+   Restaurant-->>OrderingSystem: Accept order
+   OrderingSystem-->>Customer: Confirmation and order ID
+ else Payment failed
+   OrderingSystem-->>Customer: Payment failure message
+ end

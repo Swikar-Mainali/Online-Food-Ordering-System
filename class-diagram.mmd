@@ -1,0 +1,44 @@
+classDiagram
+ class Customer {
+   +customerId: int
+   +name: string
+   +email: string
+   +register()
+   +login()
+   +viewOrderHistory()
+ }
+ class FoodItem {
+   +foodItemId: int
+   +name: string
+   +price: decimal
+   +availability: boolean
+ }
+ class Cart {
+   +cartId: int
+   +addItem()
+   +updateQuantity()
+   +removeItem()
+   +calculateTotal()
+ }
+ class CartItem {
+   +quantity: int
+   +unitPrice: decimal
+ }
+ class Order {
+   +orderId: int
+   +status: string
+   +deliveryAddress: string
+   +placeOrder()
+   +updateStatus()
+ }
+ class Payment {
+   +paymentId: int
+   +amount: decimal
+   +paymentStatus: string
+   +processPayment()
+ }
+ Customer "1" --> "1" Cart
+ Cart "1" *-- "*" CartItem
+ CartItem "*" --> "1" FoodItem
+ Customer "1" --> "*" Order
+ Order "1" --> "1" Payment
